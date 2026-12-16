@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBEX Wood Pro em 3D | IBEX CNC Systems</title>
+<meta name="description" content="Vista geral da CNC IBEX Wood Pro em 3D, com medidas e partes da máquina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--piso:#cfd4d6;--luz:#eef0f0;--aco:#1a1a1a;--aco2:#2d2d2d;--texto2:#b9bdbf;--laranja:#f36f21}
+*{margin:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{font:400 16px/1.5 Inter,sans-serif;background:var(--aco);color:#f5f5f5;display:grid;grid-template-columns:minmax(0,1fr) 372px;height:100svh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+#palco{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,var(--luz),var(--piso) 78%);color:var(--aco)}
+#palco canvas{display:block;position:absolute;inset:0;cursor:grab}
+#palco canvas:active{cursor:grabbing}
+#aviso{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
+#rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cota{position:absolute;left:0;top:0;background:var(--aco);color:#fff;font-weight:500;font-size:14px;line-height:1;padding:6px 8px;border-radius:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.barra{position:absolute;display:flex;flex-wrap:wrap;gap:4px;left:20px;top:20px}
+.barra button{min-height:40px;padding:0 14px;border-radius:3px;font-weight:500;font-size:15px}
+.barra button:hover{background:rgba(26,26,26,.1)}
+.barra button[aria-pressed=true]{background:var(--aco);color:#fff}
+#b-cotas{margin-left:12px}
+#mover{position:absolute;left:20px;right:20px;bottom:20px;display:flex;align-items:center;gap:16px;font-weight:500;font-size:15px;max-width:560px}
+#mover label{white-space:nowrap}
+input[type=range]{flex:1;min-width:0;height:40px;accent-color:var(--laranja);cursor:ew-resize}
+aside{display:flex;flex-direction:column;overflow-y:auto;padding:28px 28px 24px}
+h1{font:600 44px/1.05 Oswald,sans-serif}
+.intro{color:var(--texto2);margin:12px 0 24px}
+h2{font:500 20px/1.2 Oswald,sans-serif;margin-bottom:8px}
+.partes{list-style:none;padding:0;margin:0 -12px 24px}
+.partes button{width:100%;min-height:44px;padding:8px 12px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:3px;font-weight:500}
+.partes button:hover{background:var(--aco2)}
+.partes button[aria-expanded=true]{background:var(--laranja);color:#0a0a0a}
+.partes i{width:14px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.partes p{display:none;padding:10px 12px 14px 38px;color:var(--texto2);font-size:15px}
+.partes button[aria-expanded=true]+p{display:block}
+.pe{margin-top:auto}
+.zap{display:block;background:var(--laranja);color:#0a0a0a;font-weight:600;text-align:center;text-decoration:none;padding:13px 16px;border-radius:3px}
+.zap:hover{background:#ff8c42}
+.pe small{display:block;color:var(--texto2);font-size:13px;margin-top:14px}
+.pe a.volta{color:#fff;display:inline-block;padding:10px 0 0;font-size:15px}
+@media(max-width:860px){
+ body{display:block;height:auto}
+ #palco{height:62svh;position:sticky;top:0;z-index:1}
+ .barra{left:8px;top:8px;gap:0}.barra button{padding:0 11px;min-height:44px}#b-cotas{margin-left:0}
+ #mover{left:16px;right:16px;bottom:8px}
+ aside{padding:24px 20px;overflow:visible}
+ h1{font-size:36px}
+ .cota{font-size:12px;padding:4px 6px}
+}
+</style>
+</head>
+<body>
+<main id="palco" aria-label="Modelo 3D da IBEX Wood Pro. Arraste para girar.">
+  <p id="aviso">Abrindo o modelo 3D…</p>
+  <div id="rotulos" aria-hidden="true"></div>
+  <div class="barra" role="group" aria-label="Vistas da máquina">
+    <button data-vista="geral" aria-pressed="true">Geral</button><button data-vista="topo" aria-pressed="false">Topo</button><button data-vista="frente" aria-pressed="false">Frente</button><button data-vista="lado" aria-pressed="false">Lado</button>
+    <button id="b-cotas" aria-pressed="true">Medidas</button>
+  </div>
+  <div id="mover"><label for="desliza">Mover o pórtico</label><input id="desliza" type="range" min="0" max="3600" step="5" value="650"></div>
+</main>
+<aside>
+  <h1>IBEX Wood Pro</h1>
+  <p class="intro">Arraste para girar e aproxime para ver os detalhes. Escolha uma parte para destacá-la na máquina.</p>
+  <h2>Partes da máquina</h2>
+  <ul class="partes">
+    <li><button data-parte="base" aria-expanded="false"><i style="background:#4a5157"></i>Base</button><p>Estrutura de 4.706 × 2.197 mm, com oito pés niveladores.</p></li>
+    <li><button data-parte="mesa" aria-expanded="false"><i style="background:#b98d5c"></i>Mesa</button><p>Chapa de 2.750 × 1.850 mm, com 18 mm de espessura.</p></li>
+    <li><button data-parte="portico" aria-expanded="false"><i style="background:#f36f21"></i>Pórtico</button><p>Viga de 2.200 mm, com seção de 100 × 200 mm. Atravessa a mesa e corre sobre as guias da base.</p></li>
+    <li><button data-parte="cabecote" data-dir="-1,-.7,.35" aria-expanded="false"><i style="background:#6b747b"></i>Cabeçote e spindle</button><p>Conjunto que leva o spindle ao longo do pórtico e o sobe ou desce.</p></li>
+    <li><button data-parte="guias" aria-expanded="false"><i style="background:#c3c9cd"></i>Guias da base</button><p>Duas guias lineares de 4.200 mm, uma em cada lateral.</p></li>
+    <li><button data-parte="motores" aria-expanded="false"><i style="background:#1b1e20"></i>Motores</button><p>Um em cada ponta do pórtico e um no cabeçote.</p></li>
+    <li><button data-parte="esteira" data-dir="1,-.8,.6" aria-expanded="false"><i style="background:#23272a"></i>Esteira porta-cabos</button><p>Conduz os cabos do cabeçote pela parte de trás do pórtico.</p></li>
+    <li><button data-parte="quadro_menor quadro_maior" data-dir="-1,-.45,.3" aria-expanded="false"><i style="background:#b9bfc2"></i>Quadros elétricos</button><p>Dois quadros, mostrados separados da máquina: um de 600 × 800 mm e outro com porta, de cerca de 1.030 mm de altura.</p></li>
+  </ul>
+  <div class="pe">
+    <a class="zap" href="https://wa.me/5591981048849?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20da%20IBEX%20Wood%20Pro" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+    <a class="volta" href="../index.html#products">Voltar ao site da IBEX CNC</a>
+    <small>Medidas tiradas do modelo 3D do projeto. Cores e movimento são ilustrativos.</small>
+  </div>
+</aside>
+<script src="visualizador.js"></script>
+</body>
+</html>

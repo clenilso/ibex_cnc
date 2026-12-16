@@ -387,6 +387,76 @@
             font-size: 1.1rem;
         }
 
+        .model-3d {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .model-3d:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        /* Visualização 3D */
+        .view3d {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            align-items: center;
+            background-color: var(--primary);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .view3d-image {
+            align-self: stretch;
+        }
+
+        .view3d-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .view3d-text {
+            padding: 40px;
+        }
+
+        .view3d-text h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .view3d-text p {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .view3d {
+                grid-template-columns: 1fr;
+            }
+
+            .view3d-text {
+                padding: 25px;
+            }
+        }
+
         /* Positioning Section */
         .positioning {
             padding: 100px 0;
@@ -807,6 +877,7 @@
                 <ul>
                     <li><a href="#home">Início</a></li>
                     <li><a href="#products">Produtos</a></li>
+                    <li><a href="#wood-pro-3d">Ver em 3D</a></li>
                     <li><a href="#positioning">Tecnologia</a></li>
                     <li><a href="#logos">Marcas</a></li>
                     <li><a href="#contact">Contato</a></li>
@@ -898,6 +969,7 @@
                                 <div class="product-model">
                                     <span class="model-bullet">•</span>
                                     <span class="model-name">IBEX Wood Pro</span>
+                                    <a href="wood-pro-3d/" class="model-3d" aria-label="Ver a IBEX Wood Pro em 3D"><i class="fas fa-cube" aria-hidden="true"></i> Ver em 3D</a>
                                 </div>
                             </div>
                         </div>
@@ -926,6 +998,18 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Visualização 3D da IBEX Wood Pro -->
+            <div class="view3d" id="wood-pro-3d">
+                <a href="wood-pro-3d/" class="view3d-image" tabindex="-1" aria-hidden="true">
+                    <img src="wood-pro-3d/previa.webp" width="1200" height="750" loading="lazy" alt="">
+                </a>
+                <div class="view3d-text">
+                    <h3>Veja a IBEX Wood Pro em 3D</h3>
+                    <p>Gire a máquina, aproxime os detalhes, confira as medidas e mova o pórtico, direto no navegador.</p>
+                    <a href="wood-pro-3d/" class="cta-button"><i class="fas fa-cube" aria-hidden="true"></i> Ver em 3D</a>
                 </div>
             </div>
         </div>
