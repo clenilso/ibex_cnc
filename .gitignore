@@ -1,0 +1,16 @@
+# Dependências
+node_modules/
+
+# Modelos originais: pesados demais para o repositório
+*.stl
+*.blend
+*.blend1
+
+# Segredos e arquivos locais
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

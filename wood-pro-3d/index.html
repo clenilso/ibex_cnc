@@ -8,53 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{--piso:#cfd4d6;--luz:#eef0f0;--aco:#1a1a1a;--aco2:#2d2d2d;--texto2:#b9bdbf;--laranja:#f36f21}
-*{margin:0;box-sizing:border-box}
-[hidden]{display:none!important}
-body{font:400 16px/1.5 Inter,sans-serif;background:var(--aco);color:#f5f5f5;display:grid;grid-template-columns:minmax(0,1fr) 372px;height:100svh}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
-#palco{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,var(--luz),var(--piso) 78%);color:var(--aco)}
-#palco canvas{display:block;position:absolute;inset:0;cursor:grab}
-#palco canvas:active{cursor:grabbing}
-#aviso{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
-#rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.cota{position:absolute;left:0;top:0;background:var(--aco);color:#fff;font-weight:500;font-size:14px;line-height:1;padding:6px 8px;border-radius:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.barra{position:absolute;display:flex;flex-wrap:wrap;gap:4px;left:20px;top:20px}
-.barra button{min-height:40px;padding:0 14px;border-radius:3px;font-weight:500;font-size:15px}
-.barra button:hover{background:rgba(26,26,26,.1)}
-.barra button[aria-pressed=true]{background:var(--aco);color:#fff}
-#b-cotas{margin-left:12px}
-#mover{position:absolute;left:20px;right:20px;bottom:20px;display:flex;align-items:center;gap:16px;font-weight:500;font-size:15px;max-width:560px}
-#mover label{white-space:nowrap}
-input[type=range]{flex:1;min-width:0;height:40px;accent-color:var(--laranja);cursor:ew-resize}
-aside{display:flex;flex-direction:column;overflow-y:auto;padding:28px 28px 24px}
-h1{font:600 44px/1.05 Oswald,sans-serif}
-.intro{color:var(--texto2);margin:12px 0 24px}
-h2{font:500 20px/1.2 Oswald,sans-serif;margin-bottom:8px}
-.partes{list-style:none;padding:0;margin:0 -12px 24px}
-.partes button{width:100%;min-height:44px;padding:8px 12px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:3px;font-weight:500}
-.partes button:hover{background:var(--aco2)}
-.partes button[aria-expanded=true]{background:var(--laranja);color:#0a0a0a}
-.partes i{width:14px;height:14px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-.partes p{display:none;padding:10px 12px 14px 38px;color:var(--texto2);font-size:15px}
-.partes button[aria-expanded=true]+p{display:block}
-.pe{margin-top:auto}
-.zap{display:block;background:var(--laranja);color:#0a0a0a;font-weight:600;text-align:center;text-decoration:none;padding:13px 16px;border-radius:3px}
-.zap:hover{background:#ff8c42}
-.pe small{display:block;color:var(--texto2);font-size:13px;margin-top:14px}
-.pe a.volta{color:#fff;display:inline-block;padding:10px 0 0;font-size:15px}
-@media(max-width:860px){
- body{display:block;height:auto}
- #palco{height:62svh;position:sticky;top:0;z-index:1}
- .barra{left:8px;top:8px;gap:0}.barra button{padding:0 11px;min-height:44px}#b-cotas{margin-left:0}
- #mover{left:16px;right:16px;bottom:8px}
- aside{padding:24px 20px;overflow:visible}
- h1{font-size:36px}
- .cota{font-size:12px;padding:4px 6px}
-}
-</style>
+<link rel="stylesheet" href="visualizador.css">
 </head>
 <body>
 <main id="palco" aria-label="Modelo 3D da IBEX Wood Pro. Arraste para girar.">
