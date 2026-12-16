@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.bin binary
+*.webp binary
+wood-pro-3d/visualizador.js linguist-generated=true -diff

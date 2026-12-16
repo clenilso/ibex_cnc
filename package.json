@@ -1,0 +1,17 @@
+{
+  "name": "ibex-cnc-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da IBEX CNC Systems",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "esbuild src/visualizador-3d/main.js --bundle --minify --format=iife --charset=utf8 --outfile=wood-pro-3d/visualizador.js",
+    "start": "python3 -m http.server 8090 --bind 127.0.0.1",
+    "check": "node scripts/verificar.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

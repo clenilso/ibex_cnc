@@ -1,4 +1,4 @@
-// Para gerar ../visualizador.js: npm i three esbuild && npx esbuild src/main.js --bundle --minify --format=iife --charset=utf8 --outfile=visualizador.js
+// Fonte do visualizador 3D. Depois de editar, rode "npm run build" para gerar wood-pro-3d/visualizador.js.
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
