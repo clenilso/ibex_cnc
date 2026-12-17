@@ -10,7 +10,8 @@ for (const pagina of paginas) {
   const html = readFileSync(pagina, 'utf8');
   for (const [, ref] of html.matchAll(/\b(?:href|src)="([^"]*)"/g)) {
     if (/^(https?:|mailto:|tel:|data:)/.test(ref) || ref === '#') continue;
-    const [caminho, ancora] = ref.split('#');
+    const [caminhoComQuery, ancora] = ref.split('#');
+    const caminho = caminhoComQuery.split('?')[0];
     let alvo = caminho ? normalize(join(dirname(pagina), caminho)) : pagina;
     if (existsSync(alvo) && statSync(alvo).isDirectory()) alvo = join(alvo, 'index.html');
     if (!existsSync(alvo)) erros.push(`${pagina}: "${ref}" não existe`);
