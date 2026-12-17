@@ -1,108 +1,190 @@
-// Mobile menu toggle
-const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-const mainNav = document.getElementById('mainNav');
+(() => {
+    const header = document.getElementById('siteHeader');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mainNav = document.getElementById('mainNav');
+    const navBackdrop = document.getElementById('navBackdrop');
+    const navLinks = Array.from(document.querySelectorAll('.main-nav a'));
 
-mobileMenuBtn.addEventListener('click', () => {
-    mainNav.classList.toggle('active');
+    // Progressive scroll reveal with guaranteed visibility fallback
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const revealEls = Array.from(document.querySelectorAll('.reveal'));
+        document.documentElement.classList.add('js-ready');
 
-    // Change icon
-    const icon = mobileMenuBtn.querySelector('i');
-    if (mainNav.classList.contains('active')) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-times');
-    } else {
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
-    }
-});
+        const revealInView = () => {
+            const cutoff = window.innerHeight + 60;
+            revealEls.forEach((el) => {
+                if (el.classList.contains('is-visible')) return;
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= cutoff) {
+                    el.classList.add('is-visible');
+                }
+            });
+        };
 
-// Close menu when clicking a link
-const navLinks = document.querySelectorAll('nav a');
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        mainNav.classList.remove('active');
-        const icon = mobileMenuBtn.querySelector('i');
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
-    });
-});
-
-// Smooth scrolling for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        if (this.getAttribute('href').startsWith('#') && this.getAttribute('href') !== '#') {
-            e.preventDefault();
-
-            const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                window.scrollTo({
-                    top: targetElement.offsetTop - 80,
-                    behavior: 'smooth'
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
                 });
-            }
+            },
+            { threshold: 0.01, rootMargin: '0px 0px 60px 0px' }
+        );
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+        revealInView();
+        window.addEventListener('scroll', revealInView, { passive: true });
+        window.addEventListener('hashchange', () => setTimeout(revealInView, 120));
+    }
+
+    // Mobile drawer controls
+    const setMenuOpen = (open) => {
+        if (!mainNav || !mobileMenuBtn) return;
+        mainNav.classList.toggle('is-open', open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        if (navBackdrop) navBackdrop.hidden = !open;
+        document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+            setMenuOpen(!mainNav.classList.contains('is-open'));
+        });
+    }
+
+    if (navBackdrop) {
+        navBackdrop.addEventListener('click', () => setMenuOpen(false));
+    }
+
+    navLinks.forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mainNav?.classList.contains('is-open')) {
+            setMenuOpen(false);
+            mobileMenuBtn?.focus();
         }
     });
-});
 
-// Header scroll effect
-window.addEventListener('scroll', () => {
-    const header = document.querySelector('header');
-    if (window.scrollY > 100) {
-        header.style.backgroundColor = 'rgba(10, 10, 10, 0.98)';
-        header.style.padding = '10px 0';
-    } else {
-        header.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
-        header.style.padding = '15px 0';
+    // Header scroll class
+    const syncHeader = () => {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+
+    // Active nav link highlight by visible section
+    const sections = navLinks
+        .map((link) => {
+            const href = link.getAttribute('href');
+            if (!href || !href.startsWith('#')) return null;
+            const target = document.querySelector(href);
+            return target ? { link, target } : null;
+        })
+        .filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+        const activeObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    navLinks.forEach((l) => l.classList.remove('is-active'));
+                    const match = sections.find((item) => item.target === entry.target);
+                    if (match) match.link.classList.add('is-active');
+                });
+            },
+            { rootMargin: '-35% 0px -55% 0px' }
+        );
+        sections.forEach(({ target }) => activeObserver.observe(target));
     }
-});
 
-// Contact form submission
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-
-        // Get form data
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const phone = document.getElementById('phone').value;
-        const subject = document.getElementById('subject').value;
-        const product = document.getElementById('product').value;
-        const message = document.getElementById('message').value;
-
-        // Map subject to readable text
-        const subjectText = {
-            'orcamento': 'Solicitar Orçamento',
-            'demonstracao': 'Agendar Demonstração',
-            'suporte': 'Suporte Técnico',
-            'outro': 'Outro'
-        }[subject] || 'Outro';
-
-        // Map product to readable text
-        const productText = {
-            'metal': 'IBEX Metal',
-            'wood': 'IBEX Wood',
-            'foam': 'IBEX Foam',
-            'outro': 'Não sei / Outro'
-        }[product] || 'Não especificado';
-
-        // Create WhatsApp message
-        const whatsappMessage = `*NOVA MENSAGEM DO SITE IBEX CNC*%0A%0A` +
-            `*Nome:* ${name}%0A` +
-            `*E-mail:* ${email}%0A` +
-            `*Telefone:* ${phone}%0A` +
-            `*Assunto:* ${subjectText}%0A` +
-            `*Produto de Interesse:* ${productText}%0A` +
-            `*Mensagem:* ${message}`;
-
-        // Open WhatsApp
-        window.open(`https://wa.me/5591981048849?text=${whatsappMessage}`, '_blank');
-
-        // Reset form
-        contactForm.reset();
-
-        // Show success message
-        alert('Formulário enviado com sucesso! Você será redirecionado para o WhatsApp para finalizar o contato.');
+    // Pre-select product line when clicking specification CTAs
+    document.querySelectorAll('[data-select-product]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            const value = trigger.getAttribute('data-select-product');
+            const productSelect = document.getElementById('product');
+            const subjectSelect = document.getElementById('subject');
+            if (productSelect && value) productSelect.value = value;
+            if (subjectSelect && !subjectSelect.value) subjectSelect.value = 'orcamento';
+        });
     });
-}
+
+    // Contact form -> WhatsApp with proper encoding and inline status
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    if (contactForm && formStatus) {
+        const showStatus = (type, html) => {
+            formStatus.className = `form-status is-${type}`;
+            formStatus.innerHTML = html;
+            formStatus.hidden = false;
+        };
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const requiredFields = Array.from(contactForm.querySelectorAll('[required]'));
+            let firstInvalid = null;
+
+            requiredFields.forEach((field) => {
+                const valid = field.checkValidity() && field.value.trim().length > 0;
+                field.classList.toggle('is-invalid', !valid);
+                if (!valid && !firstInvalid) firstInvalid = field;
+            });
+
+            if (firstInvalid) {
+                showStatus('error', 'Preencha todos os campos obrigatórios corretamente antes de enviar.');
+                firstInvalid.focus();
+                return;
+            }
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const subject = document.getElementById('subject').value;
+            const product = document.getElementById('product').value;
+            const message = document.getElementById('message').value.trim();
+
+            const subjectLabels = {
+                orcamento: 'Solicitar Orçamento',
+                demonstracao: 'Agendar Demonstração',
+                suporte: 'Suporte Técnico',
+                outro: 'Outro',
+            };
+
+            const productLabels = {
+                metal: 'IBEX Metal',
+                wood: 'IBEX Wood',
+                foam: 'IBEX Foam',
+                outro: 'Não sei / Outro',
+            };
+
+            const lines = [
+                '*NOVA MENSAGEM DO SITE IBEX CNC*',
+                '',
+                `*Nome:* ${name}`,
+                `*E-mail:* ${email}`,
+                `*Telefone:* ${phone}`,
+                `*Assunto:* ${subjectLabels[subject] || 'Outro'}`,
+                `*Linha de Interesse:* ${productLabels[product] || 'Não especificada'}`,
+                `*Mensagem:* ${message}`,
+            ];
+
+            const url = `https://wa.me/5591981048849?text=${encodeURIComponent(lines.join('\n'))}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+
+            contactForm.reset();
+            requiredFields.forEach((field) => field.classList.remove('is-invalid'));
+
+            showStatus(
+                'success',
+                `Mensagem preparada no WhatsApp. Caso a janela não tenha aberto automaticamente, <a href="${url}" target="_blank" rel="noopener noreferrer">clique aqui para continuar no WhatsApp</a>.`
+            );
+        });
+    }
+})();

@@ -3,534 +3,714 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IBEX CNC Systems - Robustez Extrema. Precisão Absoluta.</title>
+    <title>IBEX CNC Systems — Robustez Extrema. Precisão Absoluta.</title>
+    <meta name="description" content="Máquinas CNC industriais IBEX Metal, IBEX Wood e IBEX Foam. Estrutura de alta rigidez, arquitetura preparada para Indústria 4.0 e inspeção 3D interativa da IBEX Wood Pro.">
+    <meta name="theme-color" content="#0b0c0e">
+    <meta property="og:title" content="IBEX CNC Systems — Robustez Extrema. Precisão Absoluta.">
+    <meta property="og:description" content="Engenharia CNC industrial nas linhas Metal, Wood e Foam. Explore a IBEX Wood Pro em 3D direto no navegador.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+
     <!-- Header -->
-    <header>
-        <div class="container header-content">
-            <div class="logo">
-                <div class="logo-image">
-                    <!-- Logo Simulada IBEX -->
-                    <div class="logo-img" style="
-                        width: 60px;
-                        height: 60px;
-                        background: linear-gradient(45deg, var(--accent), var(--accent-light));
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-family: var(--font-heading);
-                        font-weight: 700;
-                        font-size: 24px;
-                        color: var(--dark);
-                        border-radius: 4px;
-                    ">
-                        IBEX
-                    </div>
-                    <div class="logo-text">
-                        <h1>IBEX CNC</h1>
-                        <p>SYSTEMS</p>
-                    </div>
-                </div>
-            </div>
-            
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
-            
-            <nav id="mainNav">
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a href="#home" class="brand" aria-label="IBEX CNC Systems — Início">
+                <span class="brand-badge" aria-hidden="true">
+                    <img src="assets/img/ibex-mark.svg" width="34" height="34" alt="">
+                </span>
+                <span class="brand-wordmark">
+                    <strong class="brand-name">IBEX CNC</strong>
+                    <span class="brand-sub">SYSTEMS</span>
+                </span>
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
                 <ul>
-                    <li><a href="#home">Início</a></li>
                     <li><a href="#products">Produtos</a></li>
                     <li><a href="#wood-pro-3d">Ver em 3D</a></li>
-                    <li><a href="#positioning">Tecnologia</a></li>
-                    <li><a href="#logos">Marcas</a></li>
+                    <li><a href="#positioning">Indústria 4.0</a></li>
+                    <li><a href="#logos">Família IBEX</a></li>
                     <li><a href="#contact">Contato</a></li>
                 </ul>
             </nav>
+
+            <div class="header-actions">
+                <a href="#contact" class="btn btn-primary btn-sm header-cta">Solicitar Orçamento</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+                    <span class="hamburger" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
         </div>
     </header>
+    <div class="nav-backdrop" id="navBackdrop" hidden></div>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content">
-                <h2>ROBUSTEZ EXTREMA. <span>PRECISÃO ABSOLUTA.</span></h2>
-                <p>Engenharia que domina terrenos difíceis. Cada IBEX é projetada para operar com estabilidade absoluta, mesmo nos ambientes industriais mais exigentes.</p>
-                <div class="hero-slogan">Built for extreme performance.</div>
-                <div class="cta-buttons">
-                    <a href="#contact" class="cta-button">
-                        <i class="fas fa-file-invoice-dollar"></i> Solicitar Orçamento
-                    </a>
-                    <a href="#contact" class="cta-button secondary">
-                        <i class="fas fa-calendar-alt"></i> Agendar Demonstração
-                    </a>
-                    <a href="https://wa.me/5591981048849?text=Olá,%20gostaria%20de%20mais%20informações%20sobre%20as%20máquinas%20IBEX%20CNC" target="_blank" class="cta-button whatsapp">
-                        <i class="fab fa-whatsapp"></i> WhatsApp
-                    </a>
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-grid-bg" aria-hidden="true"></div>
+            <div class="container hero-layout">
+                <div class="hero-copy">
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        <span>IBEX CNC SYSTEMS // ENGENHARIA INDUSTRIAL</span>
+                    </div>
+
+                    <h1>
+                        ROBUSTEZ EXTREMA.
+                        <span class="text-accent">PRECISÃO ABSOLUTA.</span>
+                    </h1>
+
+                    <p class="hero-lead">
+                        Engenharia que domina terrenos difíceis. Cada máquina IBEX é projetada para operar com estabilidade estrutural contínua, mesmo nos ambientes industriais mais exigentes.
+                    </p>
+
+                    <div class="hero-slogan">
+                        <span class="slogan-rule" aria-hidden="true"></span>
+                        <span>Built for extreme performance.</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                            <span>Solicitar Orçamento</span>
+                        </a>
+                        <a href="wood-pro-3d/" class="btn btn-outline">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            <span>Explorar Wood Pro em 3D</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-direct">
+                        <a href="https://wa.me/5591981048849?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20as%20m%C3%A1quinas%20IBEX%20CNC" target="_blank" rel="noopener noreferrer" class="direct-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            <span>Atendimento direto via WhatsApp: <strong>(91) 98104-8849</strong></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-stage">
+                    <div class="stage-frame">
+                        <span class="corner tl" aria-hidden="true"></span>
+                        <span class="corner tr" aria-hidden="true"></span>
+                        <span class="corner bl" aria-hidden="true"></span>
+                        <span class="corner br" aria-hidden="true"></span>
+
+                        <div class="stage-hud-top">
+                            <span class="mono-tag">MODELO EM DESTAQUE // IBEX WOOD PRO</span>
+                            <span class="mono-dim">4.706 × 2.197 × 1.142 MM</span>
+                        </div>
+
+                        <a href="wood-pro-3d/" class="stage-visual" aria-label="Abrir visualização 3D interativa da IBEX Wood Pro">
+                            <div class="stage-glow" aria-hidden="true"></div>
+                            <img src="assets/img/wood-pro-hero.webp" width="1145" height="661" alt="Renderização técnica da máquina CNC IBEX Wood Pro com estrutura em aço grafite, mesa em MDF e pórtico laranja industrial">
+                        </a>
+
+                        <div class="stage-hud-bottom">
+                            <div class="axis-readout" aria-hidden="true">
+                                <span><b>X</b> 4.706</span>
+                                <span><b>Y</b> 2.197</span>
+                                <span><b>Z</b> 1.142</span>
+                            </div>
+                            <a href="wood-pro-3d/" class="stage-cta">
+                                <span>Abrir modelo 3D interativo</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Products Section -->
-    <section class="products" id="products">
-        <div class="container">
-            <h2 class="section-title">Arquitetura de Produtos</h2>
-            
-            <div class="products-intro">
-                <p>Nossa linha de produtos é organizada de forma limpa e profissional, atendendo às necessidades específicas de cada setor industrial com tecnologia de ponta e engenharia de precisão.</p>
+            <!-- Spec Telemetry Strip -->
+            <div class="hero-telemetry">
+                <div class="container telemetry-grid">
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">LINHAS INDUSTRIAIS</span>
+                        <strong class="telemetry-value">Metal • Wood • Foam</strong>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">ESTRUTURA WOOD PRO</span>
+                        <strong class="telemetry-value mono">4.706 × 2.197 mm</strong>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">ARQUITETURA</span>
+                        <strong class="telemetry-value">Pronta para Indústria 4.0</strong>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">INSPEÇÃO DIGITAL</span>
+                        <strong class="telemetry-value">Visualizador 3D no Navegador</strong>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="products-architecture">
-                <h3 class="architecture-title">ARQUITETURA DE PRODUTOS</h3>
-                <p class="architecture-subtitle">Limpa e profissional</p>
-                
+        <!-- Products Section -->
+        <section class="section products" id="products">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">01 // LINHAS DE MÁQUINAS</span>
+                    <h2 class="section-title">Arquitetura de Produtos</h2>
+                    <p class="section-lead">
+                        Três linhas dedicadas para diferentes regimes de corte e usinagem, organizadas por material e porte produtivo.
+                    </p>
+                </div>
+
                 <div class="products-grid">
-                    <!-- Metal Product -->
-                    <div class="product-card">
-                        <div class="product-icon">
-                            <i class="fas fa-industry"></i>
+                    <!-- IBEX Metal -->
+                    <article class="product-card line-metal reveal">
+                        <div class="product-card-top">
+                            <span class="line-code">SÉRIE M // CORTE PESADO</span>
+                            <span class="product-glyph" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+                                    <path d="M12 2v7"/>
+                                    <path d="M8 9h8l-2 4h-4l-2-4z"/>
+                                    <path d="M12 13v4"/>
+                                    <path d="M4 20h16"/>
+                                    <path d="M9 17l-2 2M15 17l2 2"/>
+                                </svg>
+                            </span>
                         </div>
-                        <div class="product-content">
-                            <div class="product-header">
-                                <span class="product-emoji">🔩</span>
-                                <h3>IBEX Metal</h3>
+
+                        <div class="product-body">
+                            <h3>IBEX Metal</h3>
+                            <div class="spec-pills">
+                                <span>Plasma</span>
+                                <span>Oxicorte</span>
+                                <span>Corte pesado</span>
                             </div>
-                            <p class="product-specs">Plasma • Oxicorte • Corte pesado</p>
-                            <div class="product-models">
-                                <div class="product-model">
-                                    <span class="model-bullet">•</span>
+
+                            <ul class="model-list">
+                                <li class="model-row">
                                     <span class="model-name">IBEX Metal M3000</span>
-                                </div>
-                                <div class="product-model">
-                                    <span class="model-bullet">•</span>
+                                    <span class="model-code">M3000</span>
+                                </li>
+                                <li class="model-row">
                                     <span class="model-name">IBEX Metal 6000 Pro</span>
-                                </div>
-                                <div class="product-model">
-                                    <span class="model-bullet">•</span>
+                                    <span class="model-code">6000 PRO</span>
+                                </li>
+                                <li class="model-row">
                                     <span class="model-name">IBEX Metal X</span>
-                                </div>
-                            </div>
+                                    <span class="model-code">SÉRIE X</span>
+                                </li>
+                            </ul>
                         </div>
-                    </div>
-                    
-                    <!-- Wood Product -->
-                    <div class="product-card">
-                        <div class="product-icon">
-                            <i class="fas fa-tree"></i>
+
+                        <div class="product-footer">
+                            <a href="#contact" class="card-action" data-select-product="metal">
+                                <span>Solicitar especificação</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
                         </div>
-                        <div class="product-content">
-                            <div class="product-header">
-                                <span class="product-emoji">🪵</span>
-                                <h3>IBEX Wood</h3>
+                    </article>
+
+                    <!-- IBEX Wood -->
+                    <article class="product-card line-wood featured reveal">
+                        <div class="product-card-top">
+                            <span class="line-code">SÉRIE W // USINAGEM &amp; ROUTER</span>
+                            <span class="product-glyph" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+                                    <rect x="3" y="4" width="18" height="4"/>
+                                    <path d="M6 8v12M18 8v12"/>
+                                    <path d="M12 8v7"/>
+                                    <path d="M10 15h4l-2 3-2-3z"/>
+                                    <path d="M3 20h18"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="product-body">
+                            <h3>IBEX Wood</h3>
+                            <div class="spec-pills">
+                                <span>MDF</span>
+                                <span>ACM</span>
+                                <span>Comunicação Visual</span>
                             </div>
-                            <p class="product-specs">MDF • ACM • Comunicação Visual</p>
-                            <div class="product-models">
-                                <div class="product-model">
-                                    <span class="model-bullet">•</span>
+
+                            <ul class="model-list">
+                                <li class="model-row">
                                     <span class="model-name">IBEX Wood W2100</span>
-                                </div>
-                                <div class="product-model">
-                                    <span class="model-bullet">•</span>
+                                    <span class="model-code">W2100</span>
+                                </li>
+                                <li class="model-row model-row-highlight">
                                     <span class="model-name">IBEX Wood Pro</span>
-                                    <a href="wood-pro-3d/" class="model-3d" aria-label="Ver a IBEX Wood Pro em 3D"><i class="fas fa-cube" aria-hidden="true"></i> Ver em 3D</a>
-                                </div>
-                            </div>
+                                    <a href="wood-pro-3d/" class="model-3d" aria-label="Ver a IBEX Wood Pro em 3D">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                        <span>Ver em 3D</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
-                    </div>
-                    
-                    <!-- Foam Product -->
-                    <div class="product-card">
-                        <div class="product-icon">
-                            <i class="fas fa-cube"></i>
+
+                        <div class="product-footer">
+                            <a href="#contact" class="card-action" data-select-product="wood">
+                                <span>Solicitar especificação</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
                         </div>
-                        <div class="product-content">
-                            <div class="product-header">
-                                <span class="product-emoji">🧱</span>
-                                <h3>IBEX Foam</h3>
+                    </article>
+
+                    <!-- IBEX Foam -->
+                    <article class="product-card line-foam reveal">
+                        <div class="product-card-top">
+                            <span class="line-code">SÉRIE F // MATERIAIS LEVES</span>
+                            <span class="product-glyph" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+                                    <polygon points="12 3 21 8 12 13 3 8 12 3"/>
+                                    <polyline points="3 12 12 17 21 12"/>
+                                    <polyline points="3 16 12 21 21 16"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="product-body">
+                            <h3>IBEX Foam</h3>
+                            <div class="spec-pills">
+                                <span>EPS</span>
+                                <span>Depron</span>
+                                <span>Materiais leves</span>
                             </div>
-                            <p class="product-specs">EPS • Depron • Materiais leves</p>
-                            <div class="product-models">
-                                <div class="product-model">
-                                    <span class="model-bullet">•</span>
-                                    <span class="model-name">IBEX Foam F1700 x 4500</span>
-                                </div>
-                                <div class="product-model">
-                                    <span class="model-bullet">•</span>
+
+                            <ul class="model-list">
+                                <li class="model-row">
+                                    <span class="model-name">IBEX Foam F1700 × 4500</span>
+                                    <span class="model-code">F1700</span>
+                                </li>
+                                <li class="model-row">
                                     <span class="model-name">IBEX Foam Pro</span>
+                                    <span class="model-code">PRO</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="product-footer">
+                            <a href="#contact" class="card-action" data-select-product="foam">
+                                <span>Solicitar especificação</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 3D Showcase Panel -->
+                <div class="showcase-3d reveal" id="wood-pro-3d">
+                    <div class="showcase-visual">
+                        <a href="wood-pro-3d/" class="showcase-stage-link" aria-label="Abrir modelo 3D interativo da IBEX Wood Pro">
+                            <img src="wood-pro-3d/previa.webp" width="1200" height="750" loading="lazy" alt="Vista isométrica da máquina CNC IBEX Wood Pro no visualizador 3D">
+                            <span class="showcase-badge">
+                                <span class="pulse-dot" aria-hidden="true"></span>
+                                <span>MODELO 3D INTERATIVO</span>
+                            </span>
+                        </a>
+                    </div>
+
+                    <div class="showcase-copy">
+                        <span class="section-kicker">INSPEÇÃO TÉCNICA NO NAVEGADOR</span>
+                        <h3>Veja a IBEX Wood Pro em 3D</h3>
+                        <p>
+                            Gire a máquina em 360°, aproxime os conjuntos mecânicos, ative as cotas dimensionais e simule o curso do pórtico ao longo das guias — sem instalar nenhum programa.
+                        </p>
+
+                        <dl class="spec-matrix">
+                            <div>
+                                <dt>Estrutura total</dt>
+                                <dd>4.706 × 2.197 × 1.142 mm</dd>
+                            </div>
+                            <div>
+                                <dt>Mesa de trabalho</dt>
+                                <dd>2.750 × 1.850 mm</dd>
+                            </div>
+                            <div>
+                                <dt>Guias da base</dt>
+                                <dd>2 × 4.200 mm lineares</dd>
+                            </div>
+                            <div>
+                                <dt>Viga do pórtico</dt>
+                                <dd>2.200 mm (100 × 200 mm)</dd>
+                            </div>
+                        </dl>
+
+                        <div class="showcase-actions">
+                            <a href="wood-pro-3d/" class="btn btn-primary">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                <span>Abrir Visualizador 3D</span>
+                            </a>
+                            <a href="#contact" class="btn btn-ghost" data-select-product="wood">Pedir orçamento da Wood Pro</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Positioning / Industry 4.0 Section -->
+        <section class="section positioning" id="positioning">
+            <div class="container">
+                <div class="section-header split reveal">
+                    <div>
+                        <span class="section-kicker">02 // ENGENHARIA &amp; INDÚSTRIA 4.0</span>
+                        <h2 class="section-title">Engenharia que domina terrenos difíceis</h2>
+                    </div>
+                    <p class="section-lead">
+                        Cada IBEX é concebida para manter estabilidade dimensional e repetibilidade sob regimes intensos de operação, preparada para evoluir com a automação da sua fábrica.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+                    <article class="pillar-card reveal">
+                        <div class="pillar-meta">
+                            <span class="pillar-num">01</span>
+                            <span class="pillar-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+                                    <rect x="4" y="4" width="16" height="16"/>
+                                    <rect x="9" y="9" width="6" height="6"/>
+                                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>Preparada para automação</h3>
+                        <p>Arquitetura mecânica e elétrica pronta para integração com robótica, alimentação automatizada e células de produção contínua.</p>
+                    </article>
+
+                    <article class="pillar-card reveal">
+                        <div class="pillar-meta">
+                            <span class="pillar-num">02</span>
+                            <span class="pillar-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+                                    <circle cx="5" cy="12" r="3"/>
+                                    <circle cx="19" cy="5" r="3"/>
+                                    <circle cx="19" cy="19" r="3"/>
+                                    <path d="M8 10.7L16 6.3M8 13.3l8 4.4"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>Integração total</h3>
+                        <p>Compatibilidade com fluxos CAD/CAM, sistemas industriais existentes e protocolos de comunicação padrão de chão de fábrica.</p>
+                    </article>
+
+                    <article class="pillar-card reveal">
+                        <div class="pillar-meta">
+                            <span class="pillar-num">03</span>
+                            <span class="pillar-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+                                    <polyline points="15 3 21 3 21 9"/>
+                                    <polyline points="9 21 3 21 3 15"/>
+                                    <line x1="21" y1="3" x2="14" y2="10"/>
+                                    <line x1="3" y1="21" x2="10" y2="14"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>Plataforma escalável</h3>
+                        <p>Evolua de uma estação CNC dedicada para linhas e células produtivas complexas preservando o investimento estrutural.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Family & Engineering Nomenclature -->
+        <section class="section family" id="logos">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">03 // ECOSSISTEMA DE MARCA</span>
+                    <h2 class="section-title">Família IBEX</h2>
+                    <p class="section-lead">
+                        Uma arquitetura única que conecta todas as linhas de equipamentos sob a mesma disciplina de engenharia e nomenclatura técnica.
+                    </p>
+                </div>
+
+                <div class="family-grid">
+                    <div class="family-card family-main reveal">
+                        <div class="family-lockup">
+                            <img src="assets/img/ibex-mark.svg" width="38" height="38" alt="" aria-hidden="true">
+                            <div>
+                                <strong>IBEX CNC</strong>
+                                <span>SYSTEMS</span>
+                            </div>
+                        </div>
+                        <p class="family-role">Marca Principal</p>
+                        <span class="family-tag">CNC • Automação • Robótica</span>
+                    </div>
+
+                    <div class="family-card family-metal reveal">
+                        <div class="family-lockup">
+                            <span class="line-dot" aria-hidden="true"></span>
+                            <div>
+                                <strong>IBEX METAL</strong>
+                                <span>SÉRIE M</span>
+                            </div>
+                        </div>
+                        <p class="family-role">Linha Metal</p>
+                        <span class="family-tag">Plasma • Oxicorte</span>
+                    </div>
+
+                    <div class="family-card family-wood reveal">
+                        <div class="family-lockup">
+                            <span class="line-dot" aria-hidden="true"></span>
+                            <div>
+                                <strong>IBEX WOOD</strong>
+                                <span>SÉRIE W</span>
+                            </div>
+                        </div>
+                        <p class="family-role">Linha Wood</p>
+                        <span class="family-tag">MDF • ACM • Visual</span>
+                    </div>
+
+                    <div class="family-card family-foam reveal">
+                        <div class="family-lockup">
+                            <span class="line-dot" aria-hidden="true"></span>
+                            <div>
+                                <strong>IBEX FOAM</strong>
+                                <span>SÉRIE F</span>
+                            </div>
+                        </div>
+                        <p class="family-role">Linha Foam</p>
+                        <span class="family-tag">EPS • Depron</span>
+                    </div>
+                </div>
+
+                <!-- About / Engineering Standard -->
+                <div class="about-band reveal" id="about">
+                    <div class="about-col">
+                        <span class="section-kicker">CONSTRUÍDA PARA DURAR</span>
+                        <h3>Engenharia sem atalhos para operações que não podem parar</h3>
+                        <p>
+                            A IBEX nasceu para unir rigidez mecânica, manutenção clara e identidade técnica consistente. Do pórtico ao software de comando, cada detalhe responde à realidade produtiva de quem corta todos os dias.
+                        </p>
+                        <ul class="check-grid">
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Arquitetura modular e escalável</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Pronta para CNC, robótica e software</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Identificação técnica padronizada</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Padrão pronto para mercado global</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="about-col nomenclature-panel">
+                        <span class="section-kicker">PADRÃO DE NOMENCLATURA</span>
+                        <h4>IBEX + Material + Série / Dimensão</h4>
+                        <p class="nomenclature-note">Leitura direta da aplicação e do porte de cada equipamento em qualquer idioma.</p>
+
+                        <div class="nomenclature-examples">
+                            <div class="nom-row">
+                                <span class="nom-part nom-brand">IBEX</span>
+                                <span class="nom-sep">+</span>
+                                <span class="nom-part nom-mat">Metal</span>
+                                <span class="nom-sep">+</span>
+                                <span class="nom-part nom-size">M3000</span>
+                            </div>
+                            <div class="nom-row">
+                                <span class="nom-part nom-brand">IBEX</span>
+                                <span class="nom-sep">+</span>
+                                <span class="nom-part nom-mat">Wood</span>
+                                <span class="nom-sep">+</span>
+                                <span class="nom-part nom-size">W2100 Pro</span>
+                            </div>
+                            <div class="nom-row">
+                                <span class="nom-part nom-brand">IBEX</span>
+                                <span class="nom-sep">+</span>
+                                <span class="nom-part nom-mat">Foam</span>
+                                <span class="nom-sep">+</span>
+                                <span class="nom-part nom-size">F1700 × 4500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact" id="contact">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">04 // ATENDIMENTO TÉCNICO</span>
+                    <h2 class="section-title">Entre em Contato</h2>
+                </div>
+
+                <div class="contact-layout">
+                    <div class="contact-info reveal">
+                        <h3>Solicite seu orçamento ou agende uma demonstração</h3>
+                        <p class="contact-lead">
+                            Conte qual material, espessura e área útil sua operação exige. Nossa equipe dimensiona a configuração IBEX ideal para a sua produção.
+                        </p>
+
+                        <div class="contact-quick-actions">
+                            <a href="https://wa.me/5591981048849?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20uma%20m%C3%A1quina%20IBEX%20CNC" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                <span>Orçamento via WhatsApp</span>
+                            </a>
+                            <a href="https://wa.me/5591981048849?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20das%20m%C3%A1quinas%20IBEX%20CNC" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="1"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                <span>Agendar Demonstração</span>
+                            </a>
+                        </div>
+
+                        <div class="contact-channels">
+                            <a href="tel:+5591981048849" class="channel-card">
+                                <span class="channel-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </span>
+                                <div>
+                                    <span class="channel-label">TELEFONE / WHATSAPP</span>
+                                    <strong>(91) 98104-8849</strong>
+                                </div>
+                            </a>
+
+                            <a href="mailto:info@ibexcnc.com" class="channel-card">
+                                <span class="channel-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16"/><polyline points="22 6 12 13 2 6"/></svg>
+                                </span>
+                                <div>
+                                    <span class="channel-label">E-MAIL COMERCIAL</span>
+                                    <strong>info@ibexcnc.com</strong>
+                                </div>
+                            </a>
+
+                            <div class="channel-card">
+                                <span class="channel-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </span>
+                                <div>
+                                    <span class="channel-label">HORÁRIO DE ATENDIMENTO</span>
+                                    <strong>Segunda a Sexta: 8h às 18h</strong>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- Visualização 3D da IBEX Wood Pro -->
-            <div class="view3d" id="wood-pro-3d">
-                <a href="wood-pro-3d/" class="view3d-image" tabindex="-1" aria-hidden="true">
-                    <img src="wood-pro-3d/previa.webp" width="1200" height="750" loading="lazy" alt="">
-                </a>
-                <div class="view3d-text">
-                    <h3>Veja a IBEX Wood Pro em 3D</h3>
-                    <p>Gire a máquina, aproxime os detalhes, confira as medidas e mova o pórtico, direto no navegador.</p>
-                    <a href="wood-pro-3d/" class="cta-button"><i class="fas fa-cube" aria-hidden="true"></i> Ver em 3D</a>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <div class="contact-form-panel reveal">
+                        <div class="form-panel-head">
+                            <h3>Formulário de Orçamento</h3>
+                            <span class="mono-tag">RESPOSTA VIA WHATSAPP</span>
+                        </div>
 
-    <!-- Positioning Section -->
-    <section class="positioning" id="positioning">
-        <div class="container">
-            <h2 class="section-title">Indústria 4.0</h2>
-            <div class="positioning-content">
-                <h3>Engenharia que domina terrenos difíceis</h3>
-                <p>Cada IBEX é projetada para operar com estabilidade absoluta, mesmo nos ambientes industriais mais exigentes. Nossa tecnologia está preparada para o futuro da automação industrial.</p>
-                
-                <div class="features-grid">
-                    <div class="feature">
-                        <i class="fas fa-robot"></i>
-                        <h4>Preparada para automação</h4>
-                        <p>Sistemas prontos para integração com robótica e células de produção automatizadas.</p>
-                    </div>
-                    
-                    <div class="feature">
-                        <i class="fas fa-network-wired"></i>
-                        <h4>Integração total</h4>
-                        <p>Compatibilidade com sistemas industriais existentes e protocolos de comunicação padrão.</p>
-                    </div>
-                    
-                    <div class="feature">
-                        <i class="fas fa-expand-arrows-alt"></i>
-                        <h4>Plataforma escalável</h4>
-                        <p>Evolua de CNC simples para células de produção complexas sem substituir equipamentos.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Logos Section -->
-    <section class="logos" id="logos">
-        <div class="container">
-            <h2 class="section-title">Família IBEX</h2>
-            <div class="logos-grid">
-                <div class="logo-item">
-                    <div class="logo-image-container">
-                        <!-- Logo IBEX CNC Systems -->
-                        <div style="
-                            width: 150px;
-                            height: 60px;
-                            background: linear-gradient(45deg, var(--accent), var(--accent-light));
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            font-family: var(--font-heading);
-                            font-weight: 700;
-                            font-size: 22px;
-                            color: var(--dark);
-                            border-radius: 4px;
-                            text-align: center;
-                            padding: 10px;
-                        ">
-                            IBEX CNC<br>SYSTEMS
-                        </div>
-                    </div>
-                    <div class="logo-label">Marca Principal</div>
-                </div>
-                
-                <div class="logo-item">
-                    <div class="logo-image-container">
-                        <!-- Logo IBEX Metal -->
-                        <div style="
-                            width: 150px;
-                            height: 60px;
-                            background: linear-gradient(45deg, #2d2d2d, #4a4a4a);
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            font-family: var(--font-heading);
-                            font-weight: 700;
-                            font-size: 26px;
-                            color: var(--accent);
-                            border-radius: 4px;
-                            text-align: center;
-                            padding: 10px;
-                            border: 2px solid var(--accent);
-                        ">
-                            IBEX METAL
-                        </div>
-                    </div>
-                    <div class="logo-label">Linha Metal</div>
-                </div>
-                
-                <div class="logo-item">
-                    <div class="logo-image-container">
-                        <!-- Logo IBEX Wood -->
-                        <div style="
-                            width: 150px;
-                            height: 60px;
-                            background: linear-gradient(45deg, #3d2d1a, #5a4426);
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            font-family: var(--font-heading);
-                            font-weight: 700;
-                            font-size: 26px;
-                            color: #d4a76a;
-                            border-radius: 4px;
-                            text-align: center;
-                            padding: 10px;
-                            border: 2px solid #d4a76a;
-                        ">
-                            IBEX WOOD
-                        </div>
-                    </div>
-                    <div class="logo-label">Linha Wood</div>
-                </div>
-                
-                <div class="logo-item">
-                    <div class="logo-image-container">
-                        <!-- Logo IBEX Foam -->
-                        <div style="
-                            width: 150px;
-                            height: 60px;
-                            background: linear-gradient(45deg, #1a3d2d, #265a44);
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            font-family: var(--font-heading);
-                            font-weight: 700;
-                            font-size: 26px;
-                            color: #6ad4a7;
-                            border-radius: 4px;
-                            text-align: center;
-                            padding: 10px;
-                            border: 2px solid #6ad4a7;
-                        ">
-                            IBEX FOAM
-                        </div>
-                    </div>
-                    <div class="logo-label">Linha Foam</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Uma escolha de marca madura</h3>
-                    <p>IBEX não é modinha, não envelhece, não limita o crescimento. É uma marca que cabe em CNC, automação, robótica e software.</p>
-                    <p>Com nome exportável e identidade forte, a IBEX representa robustez, precisão e engenharia de alta performance para os ambientes mais exigentes.</p>
-                    
-                    <div class="brand-attributes">
-                        <div class="attribute">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Não é modinha</span>
-                        </div>
-                        <div class="attribute">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Não envelhece</span>
-                        </div>
-                        <div class="attribute">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Não limita crescimento</span>
-                        </div>
-                        <div class="attribute">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Exportável e universal</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="about-text">
-                    <h3>Padrão de Nomenclatura</h3>
-                    <p>IBEX + Material + Série/Tamanho</p>
-                    <div class="product-models">
-                        <div class="product-model">
-                            <span class="model-bullet">•</span>
-                            <span class="model-name">IBEX Metal M3000</span>
-                        </div>
-                        <div class="product-model">
-                            <span class="model-bullet">•</span>
-                            <span class="model-name">IBEX Wood W2100 Pro</span>
-                        </div>
-                        <div class="product-model">
-                            <span class="model-bullet">•</span>
-                            <span class="model-name">IBEX Foam F1700 x 4500</span>
-                        </div>
-                    </div>
-                    <p>Funciona em qualquer idioma. Funciona em qualquer país.</p>
-                    
-                    <h3 style="margin-top: 30px;">Direção Visual</h3>
-                    <p>Logo minimalista com linhas angulares, símbolo do Ibex estilizado, cores grafite, preto, aço com detalhes em laranja industrial e tipografia técnica.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title">Entre em Contato</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Solicite seu orçamento ou agende uma demonstração</h3>
-                    <p>Temos soluções personalizadas para sua necessidade industrial. Entre em contato e descubra como a IBEX pode transformar sua produção.</p>
-                    
-                    <div class="cta-buttons" style="margin-top: 30px;">
-                        <a href="https://wa.me/5591981048849?text=Olá,%20gostaria%20de%20solicitar%20um%20orçamento%20para%20uma%20máquina%20IBEX%20CNC" target="_blank" class="cta-button whatsapp">
-                            <i class="fab fa-whatsapp"></i> Orçamento via WhatsApp
-                        </a>
-                        <a href="https://wa.me/5591981048849?text=Olá,%20gostaria%20de%20agendar%20uma%20demonstração%20das%20máquinas%20IBEX%20CNC" target="_blank" class="cta-button secondary">
-                            <i class="fas fa-calendar-alt"></i> Demo via WhatsApp
-                        </a>
-                    </div>
-                    
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <strong>Telefone/WhatsApp</strong>
-                                <p>91 98104-8849</p>
+                        <form id="contactForm" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Nome Completo *</label>
+                                    <input type="text" id="name" name="name" class="form-control" autocomplete="name" placeholder="Seu nome" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Telefone / WhatsApp *</label>
+                                    <input type="tel" id="phone" name="phone" class="form-control" autocomplete="tel" placeholder="(91) 99999-9999" required>
+                                </div>
                             </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <strong>E-mail</strong>
-                                <p>info@ibexcnc.com</p>
+
+                            <div class="form-group">
+                                <label for="email">E-mail *</label>
+                                <input type="email" id="email" name="email" class="form-control" autocomplete="email" placeholder="nome@empresa.com.br" required>
                             </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-clock"></i>
-                            <div>
-                                <strong>Horário de Atendimento</strong>
-                                <p>Segunda a Sexta: 8h às 18h</p>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="subject">Assunto *</label>
+                                    <select id="subject" name="subject" class="form-select" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="orcamento">Solicitar Orçamento</option>
+                                        <option value="demonstracao">Agendar Demonstração</option>
+                                        <option value="suporte">Suporte Técnico</option>
+                                        <option value="outro">Outro</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="product">Linha de Interesse</label>
+                                    <select id="product" name="product" class="form-select">
+                                        <option value="">Selecione...</option>
+                                        <option value="metal">IBEX Metal</option>
+                                        <option value="wood">IBEX Wood</option>
+                                        <option value="foam">IBEX Foam</option>
+                                        <option value="outro">Não sei / Outro</option>
+                                    </select>
+                                </div>
                             </div>
-                        </div>
+
+                            <div class="form-group">
+                                <label for="message">Mensagem *</label>
+                                <textarea id="message" name="message" class="form-control" rows="4" placeholder="Descreva o material, dimensões de corte ou aplicação desejada..." required></textarea>
+                            </div>
+
+                            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                <span>Enviar pelo WhatsApp</span>
+                            </button>
+                        </form>
                     </div>
                 </div>
-                
-                <div class="contact-form">
-                    <h3>Formulário de Contato</h3>
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Nome Completo *</label>
-                            <input type="text" id="name" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">E-mail *</label>
-                            <input type="email" id="email" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Telefone/WhatsApp *</label>
-                            <input type="tel" id="phone" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Assunto *</label>
-                            <select id="subject" class="form-select" required>
-                                <option value="">Selecione...</option>
-                                <option value="orcamento">Solicitar Orçamento</option>
-                                <option value="demonstracao">Agendar Demonstração</option>
-                                <option value="suporte">Suporte Técnico</option>
-                                <option value="outro">Outro</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="product">Produto de Interesse</label>
-                            <select id="product" class="form-select">
-                                <option value="">Selecione...</option>
-                                <option value="metal">IBEX Metal</option>
-                                <option value="wood">IBEX Wood</option>
-                                <option value="foam">IBEX Foam</option>
-                                <option value="outro">Não sei / Outro</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Mensagem *</label>
-                            <textarea id="message" class="form-control" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="cta-button" style="width: 100%;">
-                            <i class="fas fa-paper-plane"></i> Enviar Mensagem
-                        </button>
-                    </form>
-                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="site-footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <div class="logo-image" style="align-items: flex-start;">
-                        <div style="
-                            width: 50px;
-                            height: 50px;
-                            background: linear-gradient(45deg, var(--accent), var(--accent-light));
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            font-family: var(--font-heading);
-                            font-weight: 700;
-                            font-size: 18px;
-                            color: var(--dark);
-                            border-radius: 4px;
-                            margin-right: 15px;
-                        ">
-                            IBEX
-                        </div>
-                        <div>
-                            <h4>IBEX CNC Systems</h4>
-                            <p>Robustez extrema. Precisão absoluta.</p>
-                            <p style="font-size: 0.9rem; color: var(--medium); margin-top: 5px;">Engenharia que domina terrenos difíceis.</p>
-                        </div>
-                    </div>
+            <div class="footer-grid">
+                <div class="footer-brand-col">
+                    <a href="#home" class="brand" aria-label="IBEX CNC Systems — Topo">
+                        <span class="brand-badge" aria-hidden="true">
+                            <img src="assets/img/ibex-mark.svg" width="32" height="32" alt="">
+                        </span>
+                        <span class="brand-wordmark">
+                            <strong class="brand-name">IBEX CNC</strong>
+                            <span class="brand-sub">SYSTEMS</span>
+                        </span>
+                    </a>
+                    <p class="footer-tagline">Robustez extrema. Precisão absoluta. Engenharia que domina terrenos difíceis.</p>
                 </div>
-                
-                <div class="footer-column">
-                    <h4>Produtos</h4>
+
+                <div class="footer-col">
+                    <h4>Linhas de Produtos</h4>
                     <ul>
                         <li><a href="#products">IBEX Metal</a></li>
                         <li><a href="#products">IBEX Wood</a></li>
                         <li><a href="#products">IBEX Foam</a></li>
+                        <li><a href="wood-pro-3d/">IBEX Wood Pro em 3D</a></li>
                     </ul>
                 </div>
-                
-                <div class="footer-column">
-                    <h4>Tecnologia</h4>
+
+                <div class="footer-col">
+                    <h4>Engenharia</h4>
                     <ul>
                         <li><a href="#positioning">Indústria 4.0</a></li>
-                        <li><a href="#positioning">Automação</a></li>
-                        <li><a href="#positioning">Integração</a></li>
-                        <li><a href="#positioning">Escalabilidade</a></li>
+                        <li><a href="#positioning">Automação &amp; Robótica</a></li>
+                        <li><a href="#logos">Família IBEX</a></li>
+                        <li><a href="#about">Padrão de Nomenclatura</a></li>
                     </ul>
                 </div>
-                
-                <div class="footer-column">
+
+                <div class="footer-col">
                     <h4>Contato Rápido</h4>
                     <ul>
                         <li><a href="mailto:info@ibexcnc.com">info@ibexcnc.com</a></li>
-                        <li><a href="tel:+5591981048849">91 98104-8849</a></li>
-                        <li><a href="https://wa.me/5591981048849?text=Olá,%20gostaria%20de%20solicitar%20um%20orçamento" target="_blank">Solicitar orçamento</a></li>
-                        <li><a href="https://wa.me/5591981048849?text=Olá,%20gostaria%20de%20agendar%20uma%20demonstração" target="_blank">Agendar demonstração</a></li>
+                        <li><a href="tel:+5591981048849">(91) 98104-8849</a></li>
+                        <li><a href="https://wa.me/5591981048849?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento" target="_blank" rel="noopener noreferrer">Solicitar orçamento</a></li>
+                        <li><a href="https://wa.me/5591981048849?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">Agendar demonstração</a></li>
                     </ul>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
-                <p>&copy; 2026 IBEX CNC Systems. Todos os direitos reservados. | Built for extreme performance.</p>
+                <p>&copy; 2026 IBEX CNC Systems. Todos os direitos reservados.</p>
+                <p class="mono-foot">BUILT FOR EXTREME PERFORMANCE</p>
             </div>
         </div>
     </footer>
